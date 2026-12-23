@@ -222,6 +222,26 @@ describe('Data', () => {
                 })
             );
         });
+
+        it('should group keys inherited from Object.prototype as own properties', () => {
+            const first = {
+                tags: ['constructor', 'toString', '__proto__', '__proto__']
+            };
+            const second = { tags: ['constructor', 'valueOf', '__proto__'] };
+            const groups = groupBy([first, second], 'tags');
+
+            expect(Object.keys(groups)).toEqual([
+                'constructor',
+                'toString',
+                '__proto__',
+                'valueOf'
+            ]);
+            expect(groups['constructor']).toEqual([first, second]);
+            expect(groups['toString']).toEqual([first]);
+            expect(groups['__proto__']).toEqual([first, second]);
+            expect(groups['valueOf']).toEqual([second]);
+            expect(Object.getPrototypeOf(groups)).toBe(Object.prototype);
+        });
     });
 
     describe('Count by', () => {
@@ -238,6 +258,25 @@ describe('Data', () => {
                     ({ date }) => new Date(date).getFullYear()
                 )
             ).toEqual(expect.objectContaining({ '1989': 2 }));
+        });
+
+        it('should count keys inherited from Object.prototype', () => {
+            expect(
+                countBy(
+                    [
+                        { tags: ['constructor', 'toString', '__proto__'] },
+                        { tags: ['constructor', 'valueOf', '__proto__'] }
+                    ],
+                    'tags'
+                )
+            ).toStrictEqual(
+                Object.fromEntries([
+                    ['constructor', 2],
+                    ['toString', 1],
+                    ['__proto__', 2],
+                    ['valueOf', 1]
+                ])
+            );
         });
     });
 

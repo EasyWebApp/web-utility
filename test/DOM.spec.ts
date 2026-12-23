@@ -210,6 +210,10 @@ object-fit: contain;`);
             <input type="datetime-local" name="emptyDate" />
             
             <input type="number" name="emptyNumber" />
+
+            <input type="hidden" name="hidden" value="secret" />
+            <input type="text" name="readonly" value="should not be changed" readonly />
+            <input type="text" name="disabled" value="should be ignored" disabled />
         </form>`;
 
         const data = formToJSON(document.forms[0]);
@@ -220,7 +224,9 @@ object-fit: contain;`);
                 list: ['01', '03'],
                 array: [2, 3],
                 test: { example: '123', other: 2 },
-                date: new Date('1989-06-04T00:00')
+                date: new Date('1989-06-04T00:00'),
+                hidden: 'secret',
+                readonly: 'should not be changed'
             })
         );
     });
