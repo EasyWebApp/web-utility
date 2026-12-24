@@ -216,8 +216,16 @@ export function groupBy<T extends Record<IndexKey, any>>(
 
         for (const key of new Set(
             (keys as GroupKey<T>[]).filter(key => key != null)
-        ))
-            (data[key] = data[key] || []).push(item);
+        )) {
+            if (!Object.hasOwn(data, key))
+                Object.defineProperty(data, key, {
+                    value: [],
+                    writable: true,
+                    enumerable: true,
+                    configurable: true
+                });
+            data[key].push(item);
+        }
     }
 
     return data;

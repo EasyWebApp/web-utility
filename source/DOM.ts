@@ -325,11 +325,18 @@ export function formToJSON<T extends object = URLData<File>>(
         data = {} as T;
 
     for (const field of elements) {
-        let { name, value, checked, defaultValue, selectedOptions, files } =
-            field as HTMLField;
+        let {
+            name,
+            value,
+            checked,
+            disabled,
+            defaultValue,
+            selectedOptions,
+            files
+        } = field as HTMLField;
         const type = (field as HTMLField).type as string;
 
-        if (!name || value === '') continue;
+        if (!name || value === '' || disabled) continue;
 
         const box = type !== 'fieldset' && field.closest('fieldset');
 

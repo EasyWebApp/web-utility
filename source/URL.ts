@@ -72,7 +72,8 @@ export function parseURLData(
 const stringify = (value: any) =>
     typeof value === 'string'
         ? value
-        : likeArray(value)
+        : likeArray(value) &&
+            Array.from(value).every(v => typeof v !== 'object')
           ? makeArray(value) + ''
           : JSON.stringify(value);
 
